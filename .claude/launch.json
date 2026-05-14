@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Automance — Next.js dev",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/souma/automance && PATH=/Users/souma/automance/.node/bin:$PATH exec npm run dev"
+      ],
+      "port": 3000
+    }
+  ]
+}

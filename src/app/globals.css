@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -5%, rgba(46, 232, 180, 0.07), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 30%, rgba(124, 95, 255, 0.06), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(46, 232, 180, 0.3);
+    color: white;
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.16); }
+}
+
+@layer components {
+  .section { @apply relative py-16 md:py-28 lg:py-32; }
+
+  /* Hide horizontal scrollbar on mobile tab rows */
+  .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .mask-radial {
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 35%, transparent 100%);
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(110deg, #2ee8b4 0%, #22d3ee 28%, #60a5fa 60%, #a78bfa 100%);
+    background-size: 200% 200%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: gradient-x 10s ease infinite;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em];
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border px-3 md:px-3.5 py-1 md:py-1.5 text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.14em] md:tracking-[0.16em];
+    border-color: rgba(46, 232, 180, 0.25);
+    background-color: rgba(46, 232, 180, 0.06);
+    color: #2ee8b4;
+  }
+
+  /* Card base used across sections */
+  .card-dark {
+    @apply relative overflow-hidden rounded-2xl border bg-[rgba(255,255,255,0.015)] backdrop-blur-sm transition-colors duration-500;
+    border-color: rgba(255, 255, 255, 0.06);
+  }
+  .card-dark:hover { border-color: rgba(255, 255, 255, 0.12); }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+}
